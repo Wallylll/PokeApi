@@ -1,6 +1,7 @@
 const pokedex = document.querySelector("#pokedex");
 
-fetch("https://pokeapi.co/api/v2/pokemon/")
+function getPokeApi(){
+    fetch("https://pokeapi.co/api/v2/pokemon/")
     .then(response => response.json())
     .then(dados =>{
         console.log(dados);
@@ -9,11 +10,18 @@ fetch("https://pokeapi.co/api/v2/pokemon/")
         console.log("Erro de requisição" + erro);
     });
 
-const temaplate = ()=>{
+}
+const temaplate = (url, pName, type)=>{
     `
         <div>
             <img scr="${url}" alt="" class="ill">
             <h2 class="nm">${pName}</h2>
-            <p class="tp">$ 
+            <p class="tp">${type}</p>
+        </div>
     `
 }
+
+const click = document.querySelector("#click");
+click.addEventListener("click", ()=>{
+    getPokeApi();
+})
